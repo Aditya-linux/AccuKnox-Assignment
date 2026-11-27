@@ -17,7 +17,7 @@ Name: Aditya Nishad
 ## Problem Statement 1 (questions 4 and 5)
 
 **Most complex Python code I have written:**
-[ArthVedaAI / finbert-service](https://github.com/Aditya-linux/ArthVedaAI/tree/main/finbert-service)
+[ArthVedaAI / finbert-service](https://github.com/Aditya-linux/ArthVedaAI/tree/master/finbert-service)
 
 This is the Python backend of my ArthVeda AI project. It is a FastAPI service that loads
 the FinBERT model, classifies financial news as bullish, bearish or neutral, and

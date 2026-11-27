@@ -2,6 +2,18 @@
 
 Name: Aditya Nishad
 
+**Contents**
+
+- [Problem Statement 1 (questions 4 and 5): links to my code](#problem-statement-1-questions-4-and-5)
+- [Problem Statement 2](#problem-statement-2)
+    - [1. Self rating](#1-self-rating)
+    - [2. Key architectural components of an LLM based chatbot](#2-key-architectural-components-of-an-llm-based-chatbot)
+    - [3. Vector databases](#3-vector-databases)
+- [Problem Statement 3: project I am proud of](#problem-statement-3)
+- [Assumptions](#assumptions)
+
+---
+
 ## Problem Statement 1 (questions 4 and 5)
 
 **Most complex Python code I have written:**
@@ -22,7 +34,7 @@ addresses, turns on row level security, removes insert rights from the anon
 role, and adds a rate limit table with a `security definer` function so that
 only the backend function can insert into the waitlist.
 
-The code for the first three questions is in the [`problem1`](../problem1) folder.
+The code for the first three questions is in the [`problem_statement_1`](../problem_statement_1) folder.
 
 ---
 

@@ -9,12 +9,14 @@ Usage:
 
 import sqlite3
 import sys
+import time
 
 import requests
 
 API_URL = "https://openlibrary.org/search.json"
 DB_FILE = "books.db"
 LIMIT = 20
+RETRIES = 3
 
 
 def fetch_books(topic):
@@ -23,8 +25,17 @@ def fetch_books(topic):
         "limit": LIMIT,
         "fields": "title,author_name,first_publish_year",
     }
-    resp = requests.get(API_URL, params=params, timeout=15)
-    resp.raise_for_status()
+    # Open Library is slow now and then, so try a few times before giving up
+    for attempt in range(1, RETRIES + 1):
+        try:
+            resp = requests.get(API_URL, params=params, timeout=20)
+            resp.raise_for_status()
+            break
+        except requests.RequestException:
+            if attempt == RETRIES:
+                raise
+            print(f"Request failed, retrying ({attempt}/{RETRIES - 1})...")
+            time.sleep(2)
 
     books = []
     for doc in resp.json().get("docs", []):

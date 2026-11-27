@@ -4,9 +4,23 @@ Name: Aditya Nishad
 
 ## Problem Statement 1 (questions 4 and 5)
 
-**Most complex Python code I have written:** _add link_
+**Most complex Python code I have written:**
+[ArthVedaAI / finbert-service](https://github.com/Aditya-linux/ArthVedaAI/tree/main/finbert-service)
 
-**Most complex database code I have written:** _add link_
+This is the Python backend of my MSc project. It is a FastAPI service that loads
+the FinBERT model, classifies financial news as bullish, bearish or neutral, and
+scores long SEC reports section by section. The same folder has the training
+script and the benchmark evaluation script.
+
+**Most complex database code I have written:**
+[Tap-Pay pull request #24](https://github.com/anuraggdubey/Tap-Pay/pull/24)
+(main file: [`002_harden_anon_writes.sql`](https://github.com/anuraggdubey/Tap-Pay/blob/main/supabase/migrations/002_harden_anon_writes.sql))
+
+A Postgres (Supabase) migration that locks down tables which anonymous users
+could write to directly. It adds check constraints for names, emails and wallet
+addresses, turns on row level security, removes insert rights from the anon
+role, and adds a rate limit table with a `security definer` function so that
+only the backend function can insert into the waitlist.
 
 The code for the first three questions is in the [`problem1`](../problem1) folder.
 
@@ -189,13 +203,17 @@ system to maintain is worth more than raw speed.
 
 ## Problem Statement 3
 
-**Project I am proud of:** _add link_
+**Project I am proud of:** [Blind Vault](https://github.com/Aditya-linux/BlindVault)
+([live demo](https://blind-vault-amber.vercel.app))
+
+A sealed auction for collectible cards on Solana Devnet. While a lot is live,
+nobody can read what is inside the box or what others have bid.
 
 **Why it is hard:**
 
-1. _line 1_
-2. _line 2_
-3. _line 3_
+1. A blockchain is public by default, so hiding both the lot contents and the bids meant running that state inside a TEE (MagicBlock private rollup) with per-account access rules.
+2. Accounts have to be moved into the TEE, changed there, then committed back to Solana for settlement, and one wrong step in that order leaves a round stuck.
+3. Privacy had to be proven and not only claimed, so the app has a page where reading another wallet's peek or the hidden contents actually fails live.
 
 ---
 

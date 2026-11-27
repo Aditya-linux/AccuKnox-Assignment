@@ -32,10 +32,10 @@ The code for the first three questions is in the [`problem1`](../problem1) folde
 
 | Area          | Rating |
 |---------------|--------|
-| LLM           | _A/B/C_ |
-| Deep Learning | _A/B/C_ |
-| AI            | _A/B/C_ |
-| ML            | _A/B/C_ |
+| LLM           | A      |
+| Deep Learning | B      |
+| AI            | B      |
+| ML            | B      |
 
 (A = can code independently, B = can code under supervision, C = little or no understanding)
 

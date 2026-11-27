@@ -203,17 +203,17 @@ system to maintain is worth more than raw speed.
 
 ## Problem Statement 3
 
-**Project I am proud of:** [Blind Vault](https://github.com/Aditya-linux/BlindVault)
-([live demo](https://blind-vault-amber.vercel.app))
+**Project I am proud of:** [TapPay](https://github.com/anuraggdubey/Tap-Pay)
+([live site](https://tapxpay.vercel.app))
 
-A sealed auction for collectible cards on Solana Devnet. While a lot is live,
-nobody can read what is inside the box or what others have bid.
+A non-custodial mobile wallet I co-built. You pay by tapping two phones together
+over NFC or by sending to an `@username`, and the payment settles on Monad mainnet.
 
 **Why it is hard:**
 
-1. A blockchain is public by default, so hiding both the lot contents and the bids meant running that state inside a TEE (MagicBlock private rollup) with per-account access rules.
-2. Accounts have to be moved into the TEE, changed there, then committed back to Solana for settlement, and one wrong step in that order leaves a round stuck.
-3. Privacy had to be proven and not only claimed, so the app has a page where reading another wallet's peek or the hidden contents actually fails live.
+1. The receiver's address comes over NFC from another phone, so it is untrusted input, and a wrong or tampered address means money that cannot be brought back.
+2. It is non-custodial, so the private key has to stay inside the phone's secure hardware and be unlocked for every payment, with no server that can step in and fix a mistake.
+3. The contracts move real money on mainnet, so they need replay protection and have to handle tokens like USDT where the amount received can be less than the amount sent.
 
 ---
 

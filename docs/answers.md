@@ -7,7 +7,7 @@ Name: Aditya Nishad
 **Most complex Python code I have written:**
 [ArthVedaAI / finbert-service](https://github.com/Aditya-linux/ArthVedaAI/tree/main/finbert-service)
 
-This is the Python backend of my MSc project. It is a FastAPI service that loads
+This is the Python backend of my ArthVeda AI project. It is a FastAPI service that loads
 the FinBERT model, classifies financial news as bullish, bearish or neutral, and
 scores long SEC reports section by section. The same folder has the training
 script and the benchmark evaluation script.
